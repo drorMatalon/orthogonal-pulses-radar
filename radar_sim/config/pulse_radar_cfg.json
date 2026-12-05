@@ -1,0 +1,24 @@
+{
+    "radar": {
+        "carrier_freq_hz": 1e10,
+        "Tp_s": 1e-5,
+        "Tr_s": 1e-4,
+        "Ts_s": 5e-8,
+        "n_pulses": 64,
+        "tx_power_w": 1
+    },
+    "pulse": {
+        "bandwidth_hz": 5e6
+    },
+    "location": {
+        "location_m": [0, 0, 0]
+    },
+    "processing": {
+        "window": "hann",
+        "cfar_threshold": 0
+    },
+    "plot": {
+        "max_range_m": 2000,
+        "dynamic_range_db": 60
+    }
+}

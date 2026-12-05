@@ -1,0 +1,9 @@
+{
+    "snr_db": 10,
+    "targets": [
+        {
+            "location_m": [600, 800, 0],
+            "velocity_mps": [-9, -12, 0]
+        }
+    ]
+}

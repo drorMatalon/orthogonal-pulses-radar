@@ -1,0 +1,17 @@
+{
+    "snr_db": 0,
+    "targets": [
+        {
+            "location_m": [300, 0, 0],
+            "velocity_mps": [20, 0, 0]
+        },
+        {
+            "location_m": [480, 640, 0],
+            "velocity_mps": [-18, -24, 0]
+        },
+        {
+            "location_m": [0, 1500, 0],
+            "velocity_mps": [0, -45, 0]
+        }
+    ]
+}
