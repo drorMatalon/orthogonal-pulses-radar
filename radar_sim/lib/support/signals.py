@@ -4,6 +4,7 @@
 # Imports and defines
 # =========================================
 import numpy as np
+from scipy.linalg import hadamard
 
 noise_seed = 0
 
@@ -17,6 +18,15 @@ def create_chirp(bandwidth_hz, duration_s, sampling_period_s):
     chirp_rate = bandwidth_hz / duration_s
     phase = np.pi * chirp_rate * time ** 2 - np.pi * bandwidth_hz * time
     return np.exp(1j * phase)
+
+def create_hadamard_pulse(matrix_size, row, duration_s, sampling_period_s):
+    """Create a binary phase coded pulse from one Hadamard matrix row: every +1 / -1 is held for one chip.
+    A chip must be a whole number of samples, otherwise the code does not fit the pulse length."""
+    samples_per_chip = duration_s / sampling_period_s / matrix_size
+    if round(samples_per_chip) < 1 or not np.isclose(samples_per_chip, round(samples_per_chip)):
+        raise ValueError(f"A chip is {samples_per_chip:g} samples, it must be a whole number: change Tp_s, Ts_s or hadamard_matrix_size")
+    code = hadamard(matrix_size)[row]
+    return np.repeat(code, int(round(samples_per_chip))).astype(complex)
 
 def add_noise(signal, snr_db):
     """Add complex white gaussian noise so the SNR is the average signal power over the noise power.

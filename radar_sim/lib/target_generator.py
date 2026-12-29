@@ -20,6 +20,15 @@ def calculate_target_location_over_time(target_cfg, time_axis):
     z = initial_location[2] + velocity[2] * time_axis
     return np.column_stack((x, y, z))
 
+def calculate_target_start_state(target_cfg, radar_cfg):
+    """Calculate the start range and radial velocity of a target as the radar sees it (positive when it closes in)."""
+    location = np.array(target_cfg["location_m"], dtype = float)
+    velocity = np.array(target_cfg["velocity_mps"], dtype = float)
+    line_of_sight = location - np.array(radar_cfg["location"]["location_m"])
+    range_m = np.sqrt(np.sum(line_of_sight ** 2))
+    closing_velocity_mps = -np.sum(velocity * line_of_sight) / range_m
+    return {"location_m": target_cfg["location_m"], "range_m": range_m, "closing_velocity_mps": closing_velocity_mps}
+
 def calculate_received_signal(tx_signal, target_location, radar_cfg):
     """Delay the TX signal by the round trip time and add the Doppler shift of the moving target.
     The carrier is RF and never seen in baseband, it only sets the Doppler frequency (positive when the target closes in)."""
