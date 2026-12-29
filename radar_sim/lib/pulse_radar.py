@@ -6,7 +6,7 @@
 import numpy as np
 
 from lib.common_functions import create_window, light_speed
-from lib.leakage_removal import remove_leakage
+from lib.ghost_remove import remove_ghosts
 from lib.support.signals import create_chirp, create_hadamard_pulse
 
 # =========================================
@@ -27,8 +27,8 @@ class pulse_radar:
         self.pulses = self.create_pulse_pair()
         if not cfg["pulse"]["use_orthogonal_pulses"]:
             self.pulses = self.pulses[:1]
-        self.leakage_removal_cfg = cfg["processing"]["leakage_removal"]
-        self.use_leakage_removal = self.leakage_removal_cfg["enabled"] and len(self.pulses) == 2
+        self.ghost_remove_cfg = cfg["processing"]["ghost_remove"]
+        self.use_ghost_remove = self.ghost_remove_cfg["enabled"] and len(self.pulses) == 2
         self.slots_per_row = len(self.pulses)
         self.samples_per_row = self.slots_per_row * self.samples_per_pri
 
@@ -64,13 +64,13 @@ class pulse_radar:
 
     def recieve(self, rx_signal):
         """Receive the echoes from the targets; the results are kept in self.fast_slow_time_map, self.range_doppler_map and self.clean_range_doppler_map.
-        The leakage removal needs a second matched filter with the opposite pulses, so it only works with orthogonal pulses."""
+        The ghost removal needs a second matched filter with the opposite pulses, so it only works with orthogonal pulses."""
         self.built_fast_slow_time_map(rx_signal)
         self.range_doppler_map = self.built_range_doppler_map(self.pulses)
         self.clean_range_doppler_map = self.range_doppler_map
-        if self.use_leakage_removal:
+        if self.use_ghost_remove:
             opposite_map = self.built_range_doppler_map(self.pulses[::-1])
-            self.clean_range_doppler_map = remove_leakage(self.range_doppler_map, opposite_map, self.leakage_removal_cfg)
+            self.clean_range_doppler_map = remove_ghosts(self.range_doppler_map, opposite_map, self.ghost_remove_cfg)
 
     def built_fast_slow_time_map(self, rx_signal):
         """Build one row per pulse (slow time), one column per sample (fast time).

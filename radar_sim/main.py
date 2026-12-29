@@ -59,8 +59,8 @@ def main():
     figure = plt.figure(figsize = (17, 9))
     figure.suptitle(run_title)
     range_doppler_maps = [("Range-Doppler map", radar.range_doppler_map)]
-    if radar.use_leakage_removal:
-        range_doppler_maps.append(("Range-Doppler map, leakage removed", radar.clean_range_doppler_map))
+    if radar.use_ghost_remove:
+        range_doppler_maps.append(("Range-Doppler map, ghosts removed", radar.clean_range_doppler_map))
     grid = figure.add_gridspec(2, 6)
     top_width = 6 // (1 + len(radar.pulses))
     bottom_width = 6 // (1 + len(range_doppler_maps))

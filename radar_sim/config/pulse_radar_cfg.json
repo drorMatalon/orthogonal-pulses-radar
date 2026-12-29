@@ -9,7 +9,7 @@
     },
     "pulse": {
         "use_orthogonal_pulses": true,
-        "type": "chirp",
+        "type": "chirp", 
         "bandwidth_hz": 5e6,
         "hadamard_matrix_size": 64,
         "hadamard_row_a": 42,
@@ -21,7 +21,7 @@
     "processing": {
         "window": "hann",
         "cfar_threshold": 0,
-        "leakage_removal": {
+        "ghost_remove": {
             "enabled": true,
             "area_range_cells": 256,
             "area_doppler_cells": 1,
