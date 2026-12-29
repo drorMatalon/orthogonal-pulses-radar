@@ -21,7 +21,7 @@ The ambiguity: how much of pulse A comes out of the matched filter of pulse B, f
 It is normalized by the pulse energy: 1 = looks like the same pulse, 0 = fully orthogonal.
 
 ## What we plot
-One figure with 4 3D subplots: delay on x, Doppler on y, ambiguity on z.
+One figure with 4 3D subplots: delay on x, Doppler on y, ambiguity power on z, in dB (0 dB = same pulse). Values below -40 dB are drawn at -40 dB.
 
 | | Baseline (A vs itself) | Orthogonal case (A vs B) |
 |---|---|---|

@@ -13,6 +13,7 @@ from scipy.linalg import hadamard
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 config_path = os.path.join(base_dir, "config", "parameters.json")
+min_shown_db = -40
 
 # =========================================
 # Configuration
@@ -96,14 +97,17 @@ def calculate_ambiguity(pulse_a, pulse_b, doppler_bins_hz, sampling_period_s):
 # Plot
 # =========================================
 def plot_ambiguity(ax, ambiguity, delay_bins_s, doppler_bins_hz, title):
-    """Show one ambiguity as a 3D surface: delay on x, Doppler on y, ambiguity on z.
-    The z axis is always 0 to 1, so the four subplots can be compared by eye."""
+    """Show one ambiguity as a 3D surface: delay on x, Doppler on y, ambiguity power in dB on z.
+    The dB scale makes the weak leakage visible. Values below min_shown_db are drawn at min_shown_db,
+    and the z axis is the same in all four subplots, so they can be compared by eye."""
+    ambiguity_db = 10 * np.log10(ambiguity ** 2 + 1e-30)
+    shown_ambiguity_db = np.maximum(ambiguity_db, min_shown_db)
     delay_grid_us, doppler_grid_khz = np.meshgrid(delay_bins_s * 1e6, doppler_bins_hz / 1e3)
-    surface = ax.plot_surface(delay_grid_us, doppler_grid_khz, ambiguity, cmap = "Blues", vmin = 0, vmax = 1, rstride = 1, cstride = 1)
-    ax.set_zlim(0, 1)
+    surface = ax.plot_surface(delay_grid_us, doppler_grid_khz, shown_ambiguity_db, cmap = "Blues", vmin = min_shown_db, vmax = 0, rstride = 1, cstride = 1)
+    ax.set_zlim(min_shown_db, 0)
     ax.set_xlabel("Delay (us)")
     ax.set_ylabel("Doppler (kHz)")
-    ax.set_zlabel("Ambiguity")
+    ax.set_zlabel("Ambiguity (dB)")
     ax.set_title(title)
     return surface
 
@@ -143,7 +147,7 @@ def main():
         ax = figure.add_subplot(2, 2, case_index + 1, projection = "3d")
         surface = plot_ambiguity(ax, ambiguity, delay_bins_s, doppler_bins_hz, title)
         axes.append(ax)
-    figure.colorbar(surface, ax = axes, shrink = 0.6, label = "Ambiguity (1 = same pulse, 0 = orthogonal)")
+    figure.colorbar(surface, ax = axes, shrink = 0.6, label = "Ambiguity power (dB), 0 dB = same pulse, lower = more orthogonal")
     plt.show()
 
 if __name__ == "__main__":
