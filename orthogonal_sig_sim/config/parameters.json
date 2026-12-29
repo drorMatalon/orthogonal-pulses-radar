@@ -1,0 +1,18 @@
+{
+    "pulse": {
+        "pulse_width_s": 1.28e-5,
+        "Ts_s": 5e-8
+    },
+    "chirp": {
+        "bandwidth_hz": 5e6
+    },
+    "hadamard": {
+        "matrix_size": 64,
+        "row_a": 42,
+        "row_b": 63
+    },
+    "doppler": {
+        "max_doppler_hz": 2e5,
+        "n_doppler_bins": 51
+    }
+}
